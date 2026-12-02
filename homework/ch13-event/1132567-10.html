@@ -1,0 +1,26 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼，避免中文亂碼 -->
+  <title>滑鼠移入移出更換圖片練習題</title> <!-- 設定分頁標題 -->
+</head>
+<body>
+
+  <p>請將滑鼠游標移到圖片上，觀察圖片切換效果：</p> <!-- 操作提示 -->
+  <!-- 預設顯示原圖 14.jpg（若本機沒有 14.jpg/13.jpg，可直接把檔名換成手邊現有的圖片檔名） -->
+  <img id="myImg" src="14.jpg" width="200" alt="地球與月亮切換圖片">
+
+  <script>
+    let img = document.getElementById("myImg"); // 取得圖片元素
+
+    img.addEventListener("mouseover", () => { // 滑鼠移到圖片上時觸發
+      img.src = "13.jpg"; // 更換為月亮圖片 13.jpg
+    });
+
+    img.addEventListener("mouseout", () => { // 滑鼠移開圖片時觸發
+      img.src = "14.jpg"; // 回復為原本的地球圖片 14.jpg
+    });
+  </script>
+
+</body>
+</html>

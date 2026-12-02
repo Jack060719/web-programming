@@ -1,0 +1,31 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head> <!-- 網頁標頭區開始 -->
+  <meta charset="UTF-8"> <!-- 設定編碼為 UTF-8，避免中文亂碼 -->
+  <title>觀察 DOMContentLoaded 與 load 時間差</title> <!-- 設定分頁標題 -->
+  <script> // 放在 head 裡，記錄兩個事件觸發的毫秒時間
+    const startTime = performance.now(); // 記錄開始解析網頁的基準時間（毫秒）
+
+    document.addEventListener("DOMContentLoaded", function() { // HTML 解析完成就觸發，不等圖片下載完
+      const domMs = Math.round(performance.now() - startTime); // 計算從開始到 DOMContentLoaded 經過幾毫秒
+      const domEl = document.getElementById("domInfo"); // 取得顯示 DOMContentLoaded 資訊的段落
+      domEl.textContent = "1. DOMContentLoaded 觸發（耗時約 " + domMs + " ms）— 此時 HTML 已就緒，但圖片可能還在下載"; // 顯示耗時與狀態
+      domEl.style.color = "#0c5460"; // 設定深藍綠色文字
+    }); // 結束 DOMContentLoaded 監聽
+
+    window.addEventListener("load", function() { // 等所有資源（包含圖片）都完全載入完才觸發
+      const loadMs = Math.round(performance.now() - startTime); // 計算從開始到 load 經過幾毫秒
+      const loadEl = document.getElementById("loadInfo"); // 取得顯示 load 資訊的段落
+      const pic = document.getElementById("sampleImg"); // 取得圖片元素
+      loadEl.textContent = "2. load 觸發（耗時約 " + loadMs + " ms）— 所有資源載入完成，圖片寬度：" + pic.naturalWidth + " px"; // 顯示耗時與圖片寬度
+      loadEl.style.color = "#155724"; // 設定深綠色文字
+    }); // 結束 load 監聽
+  </script> <!-- 結束 JavaScript 區塊 -->
+</head> <!-- 網頁標頭區結束 -->
+<body> <!-- 網頁主要內容區開始 -->
+  <p id="domInfo">等待 DOMContentLoaded...</p> <!-- 顯示第一階段時間 -->
+  <p id="loadInfo">等待 load...</p> <!-- 顯示第二階段時間 -->
+  <!-- 加上隨機參數 ?t=... 避免瀏覽器直接讀舊快取，方便每次重新整理觀察 -->
+  <img id="sampleImg" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=3000&t=12345" width="350" alt="測試大圖"> <!-- 測試用的大圖 -->
+</body> <!-- 網頁主要內容區結束 -->
+</html> <!-- 結束整份 HTML 文件 -->

@@ -1,0 +1,33 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼，避免中文亂碼 -->
+  <title>鍵盤按鍵事件範例 (Event_key)</title> <!-- 設定瀏覽器分頁標題 -->
+</head>
+<body>
+  <p>請直接按鍵盤上的任意按鍵（例如：空白鍵、左側 Alt 鍵、Shift 鍵或英文字母鍵）：</p> <!-- 操作提示 -->
+  <p id="msgshow">尚未按下任何按鍵</p> <!-- 顯示按鍵結果的段落（對應 #msgshow） -->
+  <script>
+    var msg = document.querySelector('#msgshow'); // 選取 id="msgshow" 的元素
+    document.addEventListener("keydown", e => { // 監聽整份網頁的鍵盤按下事件 (keydown)
+      if (typeof e === 'object') { // 確認事件物件 e 存在
+        let str = "嘿!!您按下了 "; // 初始化要顯示的提示字串
+        switch (e.code) { // 依據實體按鍵代碼 e.code 判斷
+          case "Space": // 空白鍵
+            str += "空白鍵";
+            break;
+          case "AltLeft": // 左側 Alt 鍵
+            str += "左邊的Alt鍵";
+            break;
+          case "shiftKey": // 依投影片原寫法保留（註：標準實體鍵代碼為 ShiftLeft / ShiftRight）
+            str += "shift鍵";
+            break;
+          default: // 其他按鍵：將鍵碼轉為對應字元（適用於英數字鍵）
+            str += String.fromCharCode(e.keyCode);
+        }
+        msg.innerHTML = str; // 將組合後的結果顯示在畫面上
+      }
+    });
+  </script>
+</body>
+</html>

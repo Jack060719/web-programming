@@ -1,0 +1,37 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head> <!-- 網頁標頭區開始 -->
+  <meta charset="UTF-8"> <!-- 設定網頁編碼為 UTF-8，避免中文亂碼 -->
+  <title>冒泡 (bubble) 範例</title> <!-- 設定瀏覽器分頁標題 -->
+  <style> /* 開始撰寫 CSS 樣式，讓三個巢狀區塊在畫面上清楚呈現 */
+    #one { background-color: #c5d9c3; padding: 20px; width: 220px; } /* 最外層區塊 #one：綠色底、內距 20px、寬度 220px */
+    #two { background-color: #f7d68b; padding: 20px; margin-top: 10px; } /* 中間層區塊 #two：橘黃色底、內距 20px、上方留白 10px */
+    #three { background-color: #ecf8b8; padding: 20px; margin-top: 10px; } /* 最內層區塊 #three：淡黃綠色底、內距 20px、上方留白 10px */
+  </style> <!-- 結束 CSS 樣式區塊 -->
+</head> <!-- 網頁標頭區結束 -->
+<body> <!-- 網頁主要內容區開始 -->
+  <div id="one">one <!-- 最外層父元素（id="one"），包含 #two -->
+    <div id="two">two <!-- 中間層元素（id="two"），包在 #one 裡面並包含 #three -->
+      <div id="three">three <!-- 最內層子元素（id="three"），包在 #two 裡面 -->
+      </div> <!-- 結束 #three 區塊 -->
+    </div> <!-- 結束 #two 區塊 -->
+  </div> <!-- 結束 #one 區塊 -->
+
+  <script> // 開始撰寫 JavaScript 程式碼（放在 body 結尾可確保上方 div 都已建立）
+    document.getElementById("one").addEventListener("click", function() { // 為最外層 #one 綁定 click 事件監聽函式（預設冒泡階段）
+      console.log("one"); // 在開發者工具的 Console 印出 "one"
+      alert("one"); // 跳出警示視窗顯示 "one"
+    }); // 結束 #one 的 addEventListener 設定
+
+    document.getElementById("two").addEventListener("click", function() { // 為中間層 #two 綁定 click 事件監聽函式（預設冒泡階段）
+      console.log("two"); // 在開發者工具的 Console 印出 "two"
+      alert("two"); // 跳出警示視窗顯示 "two"
+    }); // 結束 #two 的 addEventListener 設定
+
+    document.getElementById("three").addEventListener("click", function() { // 為最內層 #three 綁定 click 事件監聽函式（預設冒泡階段）
+      console.log("three"); // 在開發者工具的 Console 印出 "three"
+      alert("three"); // 跳出警示視窗顯示 "three"
+    }); // 結束 #three 的 addEventListener 設定
+  </script> <!-- 結束 JavaScript 區塊 -->
+</body> <!-- 網頁主要內容區結束 -->
+</html> <!-- 結束整份 HTML 文件 -->

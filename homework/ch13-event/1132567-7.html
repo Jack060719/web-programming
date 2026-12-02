@@ -1,0 +1,30 @@
+<!DOCTYPE html> <!-- 宣告 HTML5 文件 -->
+<html lang="zh-Hant"> <!-- 設定繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼 -->
+  <title>滑鼠事件精簡範例</title> <!-- 分頁標題 -->
+</head>
+<body>
+
+  <button id="earthTarget">地球 (點我)</button> <!-- 地球按鈕：綁定 click -->
+  <button onmouseover="mouseTarget()">月亮 (滑過我)</button> <!-- 月亮按鈕：滑過觸發 mouseover -->
+  <p>滑鼠座標：<input type="text" id="xy" readonly></p> <!-- 顯示即時滑鼠座標 -->
+
+  <script>
+    let earthTarget = document.getElementById('earthTarget'); // 取得地球元素
+
+    let mouseTarget = () => { // 滑過月亮時執行的函式
+      alert('嘿!你碰到月亮囉!\n所以觸發了onMouseOver事件');
+    };
+
+    earthTarget.addEventListener("click", e => { // 點擊地球時觸發
+      alert('嘿!你在地球圖片上按了一下滑鼠左鍵喔!\n所以觸發了onClick事件');
+    });
+
+    document.addEventListener("mousemove", e => { // 滑鼠移動時更新座標
+      document.getElementById("xy").value = e.clientX + "," + e.clientY;
+    });
+  </script>
+
+</body>
+</html>

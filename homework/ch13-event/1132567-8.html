@@ -1,0 +1,34 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼，避免中文亂碼 -->
+  <title>滑鼠按鍵事件範例 (Event_mousebtn)</title> <!-- 設定分頁標題 -->
+</head>
+<body>
+  <!-- 互動目標元素（對應投影片中的 myImg，加上 oncontextmenu="return false;" 避免右鍵選單干擾觀察） -->
+  <button id="myImg" oncontextmenu="return false;" style="padding: 20px 40px; font-size: 16px;">
+    請在此處按滑鼠左鍵、中鍵或右鍵
+  </button>
+  <p id="msgshow">尚未按下滑鼠按鍵</p> <!-- 顯示按鍵狀態的段落（對應 #msgshow） -->
+
+  <script>
+    var msg = document.querySelector('#msgshow'); // 選取 id="msgshow" 的元素
+    var myImg = document.querySelector('#myImg'); // 選取 id="myImg" 的互動元素
+
+    myImg.addEventListener("mouseup", e => { // 監聽滑鼠按鍵放開事件 (mouseup)
+      if (typeof e === 'object') { // 確認事件物件 e 存在
+        switch (e.button) { // 依據 e.button 編號判斷按下哪一顆按鍵
+          case 0: // 編號 0 代表滑鼠左鍵
+            msg.innerHTML = "您按下左鍵";
+            break;
+          case 2: // 編號 2 代表滑鼠右鍵
+            msg.innerHTML = '您按下右鍵.';
+            break;
+          default: // 其他編號（例如 1 代表中鍵）
+            msg.innerHTML = `button value=${e.button}`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head> <!-- 網頁標頭區開始 -->
+  <meta charset="UTF-8"> <!-- 設定編碼為 UTF-8 -->
+  <title>最簡單事件綁定範例</title> <!-- 設定分頁標題 -->
+</head> <!-- 網頁標頭區結束 -->
+<body> <!-- 網頁主要內容區開始 -->
+
+  <p id="msg">哈囉，準備開始測試事件！</p> <!-- 要被改變顏色的文字段落 -->
+  <button type="button" id="btn">點我一下</button> <!-- 點擊按鈕 -->
+  <span id="cnt">次數：0</span> <!-- 顯示點擊次數 -->
+
+  <script> // 放在 body 結尾，確保上方元素都已載入
+    let btn = document.getElementById("btn"); // 取得按鈕元素
+    let msg = document.getElementById("msg"); // 取得文字段落元素
+    let cnt = document.getElementById("cnt"); // 取得次數顯示元素
+    let n = 0; // 記錄點擊次數
+
+    function changeColor() { // 第一個監聽函式：切換文字顏色
+      msg.style.color = (msg.style.color === "red") ? "blue" : "red"; // 若目前是紅色就改藍色，否則改紅色
+    } // 結束 changeColor 函式
+
+    function addCount() { // 第二個監聽函式：次數加 1
+      n++; // 次數加 1
+      cnt.textContent = "次數：" + n; // 更新畫面上的次數
+    } // 結束 addCount 函式
+
+    btn.addEventListener("click", changeColor, false); // 綁定第一個點擊事件：改顏色
+    btn.addEventListener("click", addCount, false); // 綁定第二個點擊事件：加次數
+  </script> <!-- 結束 JavaScript 區塊 -->
+
+</body> <!-- 網頁主要內容區結束 -->
+</html> <!-- 結束整份 HTML 文件 -->

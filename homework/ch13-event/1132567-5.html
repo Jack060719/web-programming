@@ -1,0 +1,27 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head> <!-- 網頁標頭區開始 -->
+  <meta charset="UTF-8"> <!-- 設定編碼為 UTF-8 -->
+  <title>感受 window.onload 時間差範例</title> <!-- 設定分頁標題 -->
+  <script> // 放在 head 裡，靠 onload 等全部資源載入完才執行
+    window.onload = (event) => { // 整頁與圖片都下載完成後才觸發
+      let box = document.getElementById("statusBox"); // 取得狀態顯示區塊
+      let bigImg = document.getElementById("bigImg"); // 取得大圖元素
+
+      box.textContent = "【onload 觸發了！】大圖現在才真正下載完成，原始寬度："
+      + bigImg.naturalWidth + " px"; // 顯示載入完成訊息與圖片原始寬度
+      box.style.backgroundColor = "#d4edda"; // 改成淺綠色背景，視覺上很明顯
+      box.style.padding = "12px"; // 增加內距方便觀看
+    }; // 結束 window.onload
+  </script> <!-- 結束 JavaScript 區塊 -->
+</head> <!-- 網頁標頭區結束 -->
+<body> <!-- 網頁主要內容區開始 -->
+  <div id="statusBox" style="background-color: #fff3cd; padding: 12px;"> <!-- 初始為淺黃色提示區塊 -->
+    目前狀態：HTML 已經出現，但還在等圖片全部載入完成... <!-- 載入期間會看到的文字 -->
+  </div> <!-- 結束狀態區塊 -->
+  <br> <!-- 換行 -->
+  <!-- 使用網路高解析度圖片測試載入時間差（若無網路可換成本機較大的圖檔） -->
+  <img id="bigImg" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=2400"
+  width="400" alt="風景大圖"> <!-- 較大的圖片元素 -->
+</body> <!-- 網頁主要內容區結束 -->
+</html> <!-- 結束整份 HTML 文件 -->
