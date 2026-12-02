@@ -1,0 +1,130 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼，避免中文亂碼 -->
+  <title>十種滑鼠事件練習</title> <!-- 設定分頁標題 -->
+  <style>
+    body { font-family: "Microsoft JhengHei", sans-serif; } /* 設定全頁字型 */
+    #target { /* 觸發事件的目標方塊 */
+      float: left;                 /* 靠左浮動，讓右邊放表格 */
+      width: 300px;
+      height: 300px;
+      margin-right: 30px;
+      border: 3px solid #333;
+      background-color: #ffffcc;   /* 淺黃色背景 */
+      text-align: center;
+      user-select: none;           /* 避免連點兩下時選取到文字 */
+    }
+    #target img { width: 200px; margin-top: 20px; } /* 方塊內的圖片 */
+    table { border-collapse: collapse; } /* 表格框線合併 */
+    th, td { border: 1px solid #999; padding: 4px 12px; } /* 儲存格框線與內距 */
+    .hit { background-color: #ffcc66; } /* 剛觸發的事件列，用橘色標示 */
+  </style>
+</head>
+<body>
+
+  <h1>十種滑鼠事件練習</h1>
+  <p>請對下方方塊做各種滑鼠動作：點一下、點兩下、按住、放開、移入、移出、移動、滾動滾輪。</p>
+
+  <div id="target"> <!-- 所有事件都綁定在這個方塊上 -->
+    <img src="14.jpg" alt="地球圖片"><br> <!-- 方塊內的圖片 -->
+    <span id="pos">座標：</span> <!-- 顯示 mousemove 的滑鼠座標 -->
+  </div>
+
+  <table>
+    <tr><th>事件</th><th>說明</th><th>觸發次數</th></tr>
+    <tr id="row-click"><td>click</td><td>滑鼠游標點選物件時</td><td id="click">0</td></tr>
+    <tr id="row-dblclick"><td>dblclick</td><td>按兩下滑鼠按鍵時</td><td id="dblclick">0</td></tr>
+    <tr id="row-mousedown"><td>mousedown</td><td>按下滑鼠游標時</td><td id="mousedown">0</td></tr>
+    <tr id="row-mouseup"><td>mouseup</td><td>放開滑鼠游標時</td><td id="mouseup">0</td></tr>
+    <tr id="row-mouseover"><td>mouseover</td><td>滑鼠游標經過時</td><td id="mouseover">0</td></tr>
+    <tr id="row-mouseenter"><td>mouseenter</td><td>滑鼠游標進入時</td><td id="mouseenter">0</td></tr>
+    <tr id="row-mouseleave"><td>mouseleave</td><td>滑鼠游標離開時</td><td id="mouseleave">0</td></tr>
+    <tr id="row-mouseout"><td>mouseout</td><td>滑鼠游標離開時</td><td id="mouseout">0</td></tr>
+    <tr id="row-mousemove"><td>mousemove</td><td>移動滑鼠游標時</td><td id="mousemove">0</td></tr>
+    <tr id="row-mousewheel"><td>mousewheel</td><td>滾動滑鼠滾輪時</td><td id="mousewheel">0</td></tr>
+  </table>
+
+  <p style="clear: both;">最後觸發的事件：<b id="last">（尚無）</b></p> <!-- 顯示最後一個觸發的事件 -->
+
+  <script>
+    let target = document.getElementById("target"); // 取得目標方塊
+    let counts = {}; // 記錄每個事件的觸發次數
+
+    // 共用函式：更新次數、標示該列、顯示最後觸發的事件
+    function record(name) {
+      counts[name] = (counts[name] || 0) + 1;                       // 次數加 1
+      document.getElementById(name).textContent = counts[name];    // 更新表格中的次數
+      document.getElementById("last").textContent = name;          // 顯示最後觸發的事件名稱
+      let row = document.getElementById("row-" + name);            // 取得該事件的表格列
+      row.classList.add("hit");                                    // 加上橘色標示
+      setTimeout(() => row.classList.remove("hit"), 300);          // 0.3 秒後移除標示
+    }
+
+    // 1. click：點一下
+    target.addEventListener("click", () => {
+      record("click");
+    });
+
+    // 2. dblclick：點兩下，方塊背景換顏色
+    target.addEventListener("dblclick", () => {
+      record("dblclick");
+      target.style.backgroundColor =
+        (target.style.backgroundColor === "lightblue") ? "#ffffcc" : "lightblue"; // 淺藍與淺黃互換
+    });
+
+    // 3. mousedown：按下滑鼠，框線變紅
+    target.addEventListener("mousedown", () => {
+      record("mousedown");
+      target.style.borderColor = "red";
+    });
+
+    // 4. mouseup：放開滑鼠，框線恢復
+    target.addEventListener("mouseup", () => {
+      record("mouseup");
+      target.style.borderColor = "#333";
+    });
+
+    // 5. mouseover：滑鼠經過（移到方塊或裡面的圖片上都會觸發）
+    target.addEventListener("mouseover", () => {
+      record("mouseover");
+    });
+
+    // 6. mouseenter：滑鼠進入方塊（只有進入方塊本身時觸發一次），圖片換成月亮
+    target.addEventListener("mouseenter", () => {
+      record("mouseenter");
+      target.querySelector("img").src = "13.jpg";
+    });
+
+    // 7. mouseleave：滑鼠離開方塊（只有離開方塊本身時觸發一次），圖片換回地球
+    target.addEventListener("mouseleave", () => {
+      record("mouseleave");
+      target.querySelector("img").src = "14.jpg";
+    });
+
+    // 8. mouseout：滑鼠離開（離開方塊或裡面的圖片都會觸發）
+    target.addEventListener("mouseout", () => {
+      record("mouseout");
+    });
+
+    // 9. mousemove：移動滑鼠，顯示座標
+    target.addEventListener("mousemove", e => {
+      record("mousemove");
+      document.getElementById("pos").textContent = "座標：" + e.offsetX + ", " + e.offsetY;
+    });
+
+    // 10. mousewheel：滾動滾輪，圖片放大縮小
+    //     （Firefox 不支援 mousewheel，改用標準的 wheel 事件）
+    let wheelName = ("onmousewheel" in document) ? "mousewheel" : "wheel";
+    let size = 200; // 圖片目前寬度
+    target.addEventListener(wheelName, e => {
+      e.preventDefault(); // 避免整個網頁跟著捲動
+      record("mousewheel");
+      size += (e.deltaY < 0) ? 10 : -10;           // 往上滾放大、往下滾縮小
+      size = Math.min(260, Math.max(100, size));    // 限制在 100～260px 之間
+      target.querySelector("img").style.width = size + "px";
+    }, { passive: false });
+  </script>
+
+</body>
+</html>
