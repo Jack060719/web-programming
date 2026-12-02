@@ -15,7 +15,14 @@
       text-align: center;
       user-select: none;           /* 避免連點兩下時選取到文字 */
     }
-    #target img { width: 200px; margin-top: 20px; } /* 方塊內的圖片 */
+    #word { /* 方塊內的文字 */
+      display: inline-block;
+      margin-top: 90px;
+      padding: 10px;
+      font-size: 24px;
+      background-color: white;
+      border: 1px dashed #999;
+    }
     table { border-collapse: collapse; } /* 表格框線合併 */
     th, td { border: 1px solid #999; padding: 4px 12px; } /* 儲存格框線與內距 */
     .hit { background-color: #ffcc66; } /* 剛觸發的事件列，用橘色標示 */
@@ -27,7 +34,7 @@
   <p>請對下方方塊做各種滑鼠動作：點一下、點兩下、按住、放開、移入、移出、移動、滾動滾輪。</p>
 
   <div id="target"> <!-- 所有事件都綁定在這個方塊上 -->
-    <img src="14.jpg" alt="地球圖片"><br> <!-- 方塊內的圖片 -->
+    <span id="word">滑鼠在外面</span><br> <!-- 方塊內的文字（mouseover / mouseout 移到這裡也會觸發） -->
     <span id="pos">座標：</span> <!-- 顯示 mousemove 的滑鼠座標 -->
   </div>
 
@@ -85,24 +92,26 @@
       target.style.borderColor = "#333";
     });
 
-    // 5. mouseover：滑鼠經過（移到方塊或裡面的圖片上都會觸發）
+    let word = document.getElementById("word"); // 取得方塊內的文字
+
+    // 5. mouseover：滑鼠經過（移到方塊或裡面的文字上都會觸發）
     target.addEventListener("mouseover", () => {
       record("mouseover");
     });
 
-    // 6. mouseenter：滑鼠進入方塊（只有進入方塊本身時觸發一次），圖片換成月亮
+    // 6. mouseenter：滑鼠進入方塊（只有進入方塊本身時觸發一次），文字改為「滑鼠在裡面」
     target.addEventListener("mouseenter", () => {
       record("mouseenter");
-      target.querySelector("img").src = "13.jpg";
+      word.textContent = "滑鼠在裡面";
     });
 
-    // 7. mouseleave：滑鼠離開方塊（只有離開方塊本身時觸發一次），圖片換回地球
+    // 7. mouseleave：滑鼠離開方塊（只有離開方塊本身時觸發一次），文字改回「滑鼠在外面」
     target.addEventListener("mouseleave", () => {
       record("mouseleave");
-      target.querySelector("img").src = "14.jpg";
+      word.textContent = "滑鼠在外面";
     });
 
-    // 8. mouseout：滑鼠離開（離開方塊或裡面的圖片都會觸發）
+    // 8. mouseout：滑鼠離開（離開方塊或裡面的文字都會觸發）
     target.addEventListener("mouseout", () => {
       record("mouseout");
     });
@@ -113,16 +122,16 @@
       document.getElementById("pos").textContent = "座標：" + e.offsetX + ", " + e.offsetY;
     });
 
-    // 10. mousewheel：滾動滾輪，圖片放大縮小
+    // 10. mousewheel：滾動滾輪，文字放大縮小
     //     （Firefox 不支援 mousewheel，改用標準的 wheel 事件）
     let wheelName = ("onmousewheel" in document) ? "mousewheel" : "wheel";
-    let size = 200; // 圖片目前寬度
+    let size = 24; // 文字目前大小
     target.addEventListener(wheelName, e => {
       e.preventDefault(); // 避免整個網頁跟著捲動
       record("mousewheel");
-      size += (e.deltaY < 0) ? 10 : -10;           // 往上滾放大、往下滾縮小
-      size = Math.min(260, Math.max(100, size));    // 限制在 100～260px 之間
-      target.querySelector("img").style.width = size + "px";
+      size += (e.deltaY < 0) ? 2 : -2;            // 往上滾放大、往下滾縮小
+      size = Math.min(40, Math.max(12, size));    // 限制在 12～40px 之間
+      word.style.fontSize = size + "px";
     }, { passive: false });
   </script>
 

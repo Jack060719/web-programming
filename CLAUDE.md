@@ -5,7 +5,7 @@
 
 ## 結構
 - `homework/chNN-主題/`：每堂課的作業，檔名依序為 `1132567-1.html`、`1132567-2.html`…
-- `homework/chNN-主題.zip`：同一資料夾的壓縮檔，供不登入直接下載
+- `homework/chNN-主題.zip`：舊作業（ch11～ch13）附的壓縮檔；之後新增的作業不用再打包 zip
 - `projects/<作品名>/`：作品
 - `index.html`：首頁，新增作業或作品時要同步加上連結
 
