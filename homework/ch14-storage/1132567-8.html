@@ -19,7 +19,7 @@
     function showAll() { // 顯示目前 sessionStorage 中 userdata 與 theme 的值
       let u = window.sessionStorage.getItem("userdata"); // 讀取 userdata
       let t = window.sessionStorage.getItem("theme"); // 讀取 theme
-      status.textContent = "目前內容 ➔ userdata = " + u + " | theme = " + t; // 更新畫面文字
+      status.textContent = "目前內容 ➔ userdata = " + u + " ｜ theme = " + t; // 更新畫面文字
     }
 
     document.getElementById("saveBtn").addEventListener("click", () => { // 新增兩筆測試資料
