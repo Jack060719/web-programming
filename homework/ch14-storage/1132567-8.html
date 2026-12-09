@@ -1,0 +1,53 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼，避免中文亂碼 -->
+  <title>刪除 sessionStorage 資料範例</title> <!-- 設定瀏覽器分頁標題 -->
+</head>
+<body>
+
+  <button id="saveBtn">1. 新增兩筆測試資料</button> <!-- 先存入 userdata 與 theme 方便觀察刪除效果 -->
+  <button id="removeBtn">2. removeItem("userdata")</button> <!-- 呼叫 window.sessionStorage.removeItem("userdata") -->
+  <button id="deletePropBtn">3. delete .userdata</button> <!-- 呼叫 delete window.sessionStorage.userdata -->
+  <button id="deleteKeyBtn">4. delete ["userdata"]</button> <!-- 呼叫 delete window.sessionStorage["userdata"] -->
+  <button id="clearBtn">5. clear() 清除全部</button> <!-- 呼叫 sessionStorage.clear() -->
+  <p id="status">目前狀態：尚未操作</p> <!-- 顯示目前 sessionStorage 內容 -->
+
+  <script>
+    let status = document.getElementById("status"); // 取得顯示狀態的段落元素
+
+    function showAll() { // 顯示目前 sessionStorage 中 userdata 與 theme 的值
+      let u = window.sessionStorage.getItem("userdata"); // 讀取 userdata
+      let t = window.sessionStorage.getItem("theme"); // 讀取 theme
+      status.textContent = "目前內容 ➔ userdata = " + u + " | theme = " + t; // 更新畫面文字
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", () => { // 新增兩筆測試資料
+      window.sessionStorage.setItem("userdata", "Hello!HTML5"); // 儲存第一筆 userdata
+      window.sessionStorage.setItem("theme", "dark"); // 儲存第二筆 theme
+      showAll(); // 更新畫面顯示
+    });
+
+    document.getElementById("removeBtn").addEventListener("click", () => { // 方法一：removeItem()
+      window.sessionStorage.removeItem("userdata"); // 移除指定的 userdata 項目
+      showAll(); // 更新畫面顯示（userdata 變為 null，theme 仍保留）
+    });
+
+    document.getElementById("deletePropBtn").addEventListener("click", () => { // 方法二：delete 屬性
+      delete window.sessionStorage.userdata; // 以物件屬性語法刪除 userdata
+      showAll(); // 更新畫面顯示
+    });
+
+    document.getElementById("deleteKeyBtn").addEventListener("click", () => { // 方法三：delete 中括號
+      delete window.sessionStorage["userdata"]; // 以索引鍵語法刪除 userdata
+      showAll(); // 更新畫面顯示
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => { // 清除全部資料
+      sessionStorage.clear(); // 一次清空目前分頁 sessionStorage 的全部資料
+      showAll(); // 更新畫面顯示（兩筆皆變為 null）
+    });
+  </script>
+
+</body>
+</html>

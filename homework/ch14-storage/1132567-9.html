@@ -1,0 +1,68 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼，避免中文亂碼 -->
+  <title>14-3 Web Storage 登入登出與進站次數計數器</title> <!-- 設定瀏覽器分頁標題 -->
+</head>
+<body>
+
+  <!-- 登入與登出按鈕 -->
+  <button type="button" id="loginBtn">登入</button> <!-- 點擊後顯示姓名輸入區塊 -->
+  <button type="button" id="logoutBtn">登出</button> <!-- 點擊後顯示已登出並清空 localStorage -->
+
+  <!-- 登入輸入區塊（預設隱藏，按下「登入」鈕才出現） -->
+  <div id="loginBox" style="display: none; margin-top: 10px;">
+    <input type="text" id="nameInput" placeholder="請輸入姓名"> <!-- 讓使用者輸入姓名的文字方塊 -->
+    <button type="button" id="submitBtn">送出</button> <!-- 點擊後將姓名存入 localStorage -->
+  </div>
+
+  <!-- 顯示使用者姓名、進站次數或登出狀態的 div 標記 -->
+  <div id="statusDiv" style="margin-top: 15px;">尚未登入</div>
+
+  <script>
+    const loginBtn = document.getElementById("loginBtn"); // 取得登入按鈕
+    const logoutBtn = document.getElementById("logoutBtn"); // 取得登出按鈕
+    const loginBox = document.getElementById("loginBox"); // 取得輸入姓名區塊
+    const nameInput = document.getElementById("nameInput"); // 取得姓名文字方塊
+    const submitBtn = document.getElementById("submitBtn"); // 取得送出按鈕
+    const statusDiv = document.getElementById("statusDiv"); // 取得顯示狀態的 div 標記
+
+    // 1. 頁面載入時檢查 localStorage 是否有使用者姓名，若有則累加進站次數並顯示
+    window.addEventListener("load", () => { // 監聽網頁載入完成事件
+      let savedName = localStorage.getItem("username"); // 從 localStorage 讀取已儲存的姓名
+      if (savedName) { // 若已登入過（localStorage 存有姓名）
+        let count = Number(localStorage.getItem("visitCount") || 0) + 1; // 讀取舊進站次數並加 1
+        localStorage.setItem("visitCount", count); // 將最新進站次數存回 localStorage
+        statusDiv.textContent = `${savedName} 您好，這是您第 ${count} 次進入本網站！`; // 在 div 顯示姓名與進站次數
+      }
+    });
+
+    // 2. 按下「登入」鈕時，出現「請輸入姓名」的文字方塊讓使用者輸入姓名
+    loginBtn.addEventListener("click", () => { // 監聽登入按鈕點擊事件
+      loginBox.style.display = "block"; // 顯示輸入姓名與送出按鈕區塊
+      nameInput.value = ""; // 清空輸入框舊內容
+      nameInput.focus(); // 自動將游標聚焦到輸入框
+    });
+
+    // 3. 按下「送出」鈕之後，將姓名儲存於 localStorage 並重新載入頁面
+    submitBtn.addEventListener("click", () => { // 監聽送出按鈕點擊事件
+      let name = nameInput.value.trim(); // 取得輸入的姓名並去除前後空白
+      if (!name) { // 若未輸入姓名則提醒
+        alert("請輸入姓名！"); // 跳出提醒視窗
+        return; // 結束函式不繼續執行
+      }
+      localStorage.setItem("username", name); // 將使用者姓名儲存於 localStorage
+      localStorage.setItem("visitCount", 0); // 初始化進站次數為 0（重整後 load 事件會加 1 變第 1 次）
+      location.reload(); // 重新載入頁面，觸發上方的 load 統計與顯示邏輯
+    });
+
+    // 4. 按下「登出」鈕之後，div 標記顯示已登出，並清空 localStorage
+    logoutBtn.addEventListener("click", () => { // 監聽登出按鈕點擊事件
+      localStorage.clear(); // 清空 localStorage 中的所有資料
+      loginBox.style.display = "none"; // 隱藏輸入姓名區塊
+      statusDiv.textContent = "已登出"; // 在 div 標記顯示已登出
+    });
+  </script>
+
+</body>
+</html>

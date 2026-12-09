@@ -1,0 +1,40 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼，避免中文亂碼 -->
+  <title>存取 Session Storage 範例</title> <!-- 設定瀏覽器分頁標題 -->
+</head>
+<body>
+
+  <button id="btnSetItem">1. setItem 儲存</button> <!-- 呼叫 window.sessionStorage.setItem() 儲存 -->
+  <button id="btnBracket">2. 中括號 ["userdata"] 儲存</button> <!-- 呼叫 window.sessionStorage["userdata"] 儲存 -->
+  <button id="btnDot">3. 屬性 .userdata 儲存</button> <!-- 呼叫 window.sessionStorage.userdata 儲存 -->
+  <button id="btnRead">4. 讀取 userdata</button> <!-- 讀取並顯示 sessionStorage 中的 userdata -->
+  <p id="status">尚未操作 sessionStorage</p> <!-- 顯示操作與讀取結果的段落 -->
+
+  <script>
+    let status = document.getElementById("status"); // 取得顯示狀態的段落元素
+
+    document.getElementById("btnSetItem").addEventListener("click", () => { // 方法一：setItem()
+      window.sessionStorage.setItem("userdata", " Hello!HTML5"); // 以 setItem 方法存入 userdata
+      status.textContent = "已用 setItem 儲存 userdata = " + window.sessionStorage.getItem("userdata"); // 更新畫面顯示
+    });
+
+    document.getElementById("btnBracket").addEventListener("click", () => { // 方法二：中括號索引寫法
+      window.sessionStorage["userdata"] = "Hello!HTML5"; // 以中括號語法存入 userdata
+      status.textContent = "已用中括號儲存 userdata = " + window.sessionStorage.getItem("userdata"); // 更新畫面顯示
+    });
+
+    document.getElementById("btnDot").addEventListener("click", () => { // 方法三：物件屬性寫法
+      window.sessionStorage.userdata = "Hello!HTML5"; // 以屬性語法存入 userdata
+      status.textContent = "已用屬性寫法儲存 userdata = " + window.sessionStorage.getItem("userdata"); // 更新畫面顯示
+    });
+
+    document.getElementById("btnRead").addEventListener("click", () => { // 讀取 sessionStorage 中的 userdata
+      let val = window.sessionStorage.getItem("userdata"); // 取得 userdata 的值
+      status.textContent = "目前讀取到的 userdata = " + val; // 在畫面上顯示讀取結果
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>sessionStorage 暫存範例</title>
+</head>
+<body>
+  <input id="draft" oninput="saveDraft()" placeholder="輸入草稿（僅限目前分頁暫存）" /> <!-- 輸入時即時暫存至 sessionStorage -->
+  <button onclick="clearDraft()">清除</button> <!-- 手動清除目前分頁的暫存草稿 -->
+
+  <script>
+    const input = document.getElementById("draft"); // 取得輸入框元素
+    input.value = sessionStorage.getItem("draft") || ""; // 載入頁面時還原當前分頁的暫存草稿
+
+    function saveDraft() { // 將目前輸入內容寫入 sessionStorage
+      sessionStorage.setItem("draft", input.value); // 僅對當前分頁有效，關閉分頁即消失
+    }
+
+    function clearDraft() { // 清除目前分頁的暫存草稿
+      sessionStorage.removeItem("draft"); // 移除 sessionStorage 中的 draft 鍵值
+      input.value = ""; // 清空輸入框顯示
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>localStorage 超簡化範例</title>
+</head>
+<body>
+  <button onclick="setDark(true)">深色</button> <!-- 開啟深色模式並存入 localStorage -->
+  <button onclick="setDark(false)">淺色</button> <!-- 切回淺色模式並存入 localStorage -->
+  <button onclick="clearTheme()">清除</button> <!-- 清除 localStorage 中的主題紀錄 -->
+
+  <script>
+    function apply(dark) { // 依布林值切換網頁背景與文字顏色
+      document.body.style.background = dark ? "#222" : "#fff"; // 設定背景色
+      document.body.style.color = dark ? "#fff" : "#000"; // 設定文字色
+    }
+    function setDark(dark) { // 儲存深色模式狀態並套用
+      localStorage.setItem("dark", dark); // 寫入 localStorage（跨分頁共用、關瀏覽器仍保留）
+      apply(dark); // 立即套用顏色
+    }
+    function clearTheme() { // 移除儲存的主題設定
+      localStorage.removeItem("dark"); // 刪除 localStorage 的 dark 鍵值
+      apply(false); // 恢復淺色預設
+    }
+    apply(localStorage.getItem("dark") === "true"); // 載入頁面時讀取並套用先前儲存的狀態
+  </script>
+</body>
+</html>

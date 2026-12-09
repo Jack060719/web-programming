@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web Storage 簡化範例</title>
+</head>
+<body>
+  <input id="txt" placeholder="輸入文字" />
+  <button onclick="save()">寫入</button>
+  <button onclick="clearAll()">清除</button>
+  <p>localStorage：<span id="lOut"></span></p>
+  <p>sessionStorage：<span id="sOut"></span></p>
+
+  <script>
+    if (typeof(Storage) == "undefined") { // 判斷瀏覽器是否支援 Web Storage
+      alert("您的瀏覽器不支援Web Storage"); // 不支援時跳出警告視窗
+    } else { // 支援 Web Storage 時執行寫入與讀取
+      function show() { // 顯示目前 localStorage 與 sessionStorage 的內容
+        document.getElementById("lOut").textContent = localStorage.getItem("k") || "無"; // 讀取 localStorage
+        document.getElementById("sOut").textContent = sessionStorage.getItem("k") || "無"; // 讀取 sessionStorage
+      }
+      function save() { // 將輸入框文字同時存入兩個儲存區
+        const v = document.getElementById("txt").value; // 取得輸入框數值
+        localStorage.setItem("k", v); // 寫入 localStorage（關分頁仍在、跨分頁共用）
+        sessionStorage.setItem("k", v); // 寫入 sessionStorage（關分頁即清、分頁獨立）
+        show(); // 更新畫面顯示
+      }
+      function clearAll() { // 清除兩個儲存區的資料
+        localStorage.removeItem("k"); // 移除 localStorage 的鍵 k
+        sessionStorage.removeItem("k"); // 移除 sessionStorage 的鍵 k
+        show(); // 更新畫面顯示
+      }
+      show(); // 載入頁面時先顯示一次
+    }
+  </script>
+</body>
+</html>

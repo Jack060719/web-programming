@@ -1,0 +1,36 @@
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-Hant"> <!-- 設定網頁語言為繁體中文 -->
+<head>
+  <meta charset="UTF-8"> <!-- 設定 UTF-8 編碼，避免中文亂碼 -->
+  <title>localStorage 儲存與讀取姓名範例</title> <!-- 設定瀏覽器分頁標題 -->
+</head>
+<body>
+
+  <label for="inputname">請輸入姓名：</label> <!-- 姓名輸入框標籤 -->
+  <input type="text" id="inputname" placeholder="例如：王小明"> <!-- 對應程式中的 inputname -->
+  <button type="button" id="btn_save">儲存</button> <!-- 對應程式中的 btn_save -->
+  <button type="button" id="btn_load">讀取</button> <!-- 對應程式中的 btn_load -->
+  <p id="show_LocalStorage">尚未儲存或讀取資料</p> <!-- 對應程式中的 show_LocalStorage -->
+
+  <script>
+    window.addEventListener('load', () => { // 整份網頁載入完成後執行初始化
+      if (typeof(Storage) == "undefined") { // 檢查瀏覽器是否支援 Web Storage
+        alert("Sorry!!您的瀏覽器不支援Web Storage"); // 不支援時跳出提示
+      } else { // 支援 Web Storage 時綁定按鈕點擊事件
+        btn_save.addEventListener("click", saveToLocalStorage); // 點擊儲存按鈕呼叫 saveToLocalStorage
+        btn_load.addEventListener("click", loadFromLocalStorage); // 點擊讀取按鈕呼叫 loadFromLocalStorage
+      }
+    });
+
+    function saveToLocalStorage() { // 將輸入框的姓名存入 localStorage
+      localStorage.username = inputname.value; // 以屬性寫法儲存 username
+      show_LocalStorage.innerHTML = "儲存成功!"; // 在畫面上顯示儲存成功訊息
+    }
+
+    function loadFromLocalStorage() { // 從 localStorage 讀取姓名並顯示問候語
+      show_LocalStorage.innerHTML = localStorage.username + " 您好，很高興見到您!"; // 組合字串並輸出到 show_LocalStorage
+    }
+  </script>
+
+</body>
+</html>
